@@ -1,0 +1,60 @@
+.bookmarks {
+  padding-block: var(--gap);
+}
+
+.bookmark__link {
+  color: var(--text);
+  padding: 1rem;
+  display: block;
+  margin: -1rem;
+  position: relative;
+}
+
+.bookmark__link--favorite {
+  border-inline-start: 1px solid var(--accent-emphasized);
+  padding-left: calc(1rem - 1px);
+
+  &::after {
+    content: '★' / '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    line-height: 0;
+    color: var(--accent-emphasized);
+    transform: translateX(-55%);
+  }
+}
+
+/**
+ * 1. Keeps the space above the tag list: content.css removes it when the perex is the last paragraph on the page.
+ */
+.bookmark-perex {
+  margin-block-end: 1em; /* 1 */
+}
+
+/**
+ * 1. The card link reaches into the card's padding (see .bookmark__link), so the tags sit on top of it to stay clickable.
+ */
+.bookmark__tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 0 0.75em;
+  font-size: 0.75rem;
+  position: relative; /* 1 */
+}
+
+.bookmark-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1em;
+  font-size: 0.875rem;
+
+  a {
+    text-decoration: none;
+  }
+
+  [aria-current='page'] {
+    text-decoration: underline;
+  }
+}

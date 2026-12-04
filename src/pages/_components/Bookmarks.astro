@@ -1,11 +1,8 @@
 ---
+import type { Bookmark } from '../../utils/bookmarks';
+
 interface Props {
-  bookmarks: Array<{
-    hostname: string;
-    title: string;
-    url: string;
-    favorite?: boolean;
-  }>;
+  bookmarks: Bookmark[];
 }
 
 const { bookmarks } = Astro.props;
@@ -13,14 +10,23 @@ const { bookmarks } = Astro.props;
 
 <ul class='cards bookmarks h-feed'>
   {
-    bookmarks.map(({ hostname, title, url, favorite }) => (
-      <li class='card bookmark h-entry'>
+    bookmarks.map(({ hostname, title, url, favorite, tags, transitionName }) => (
+      <li class='card bookmark h-entry' style={`view-transition-name: ${transitionName}`}>
         <a href={url} class:list={['bookmark__link', 'u-bookmark-of', 'h-cite', { 'bookmark__link--favorite': favorite }]} target='_blank' rel='noopener'>
           <p class='p-name'>{title}</p>
           <div class='text-end'>
             <span class='pill'>{hostname}</span>
           </div>
         </a>
+        {tags.length > 0 && (
+          <ul class='bookmark__tags'>
+            {tags.map(({ label, slug }) => (
+              <li>
+                <a href={`/bookmarks/tag/${slug}`} class='tag p-category'>{label}</a>
+              </li>
+            ))}
+          </ul>
+        )}
       </li>
     ))
   }

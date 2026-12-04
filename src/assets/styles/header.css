@@ -34,6 +34,6 @@
   columns: 3;
 }
 
-.navigation a[aria-current='page'] {
+.navigation a[aria-current] {
   text-decoration: underline;
 }

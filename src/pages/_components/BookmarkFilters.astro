@@ -1,0 +1,38 @@
+---
+import type { Tag } from '../../utils/bookmarks';
+
+interface Props {
+  tags: Tag[];
+}
+
+const { tags } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '');
+const current = (href: string) => (href === path ? 'page' : undefined);
+
+const filters = [
+  { label: 'All', href: '/bookmarks' },
+  { label: 'Unread', href: '/bookmarks/unread' },
+  { label: 'Read', href: '/bookmarks/read' },
+  { label: 'Favorite', href: '/bookmarks/favorite' },
+  { label: 'Untagged', href: '/bookmarks/untagged' },
+];
+---
+
+<nav aria-label="Filter bookmarks">
+  <ul class="bookmark-filters">
+    {
+      filters.map(({ label, href }) => (
+        <li>
+          <a href={href} aria-current={current(href)}>{label}</a>
+        </li>
+      ))
+    }
+    {
+      tags.map(({ label, slug }) => (
+        <li>
+          <a href={`/bookmarks/tag/${slug}`} class="tag" aria-current={current(`/bookmarks/tag/${slug}`)}>{label}</a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
