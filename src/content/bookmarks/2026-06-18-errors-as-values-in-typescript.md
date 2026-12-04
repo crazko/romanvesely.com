@@ -2,6 +2,6 @@
 title: Errors as Values in TypeScript
 url: https://errore.org/
 favorite: false
-read: false
+read: true
 tags: [devtools, typescript]
 ---
