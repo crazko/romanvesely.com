@@ -31,7 +31,6 @@
 }
 
 .perex {
-  color: var(--accent);
   font-family: var(--font-alternative);
   font-size: 1.3rem;
 }

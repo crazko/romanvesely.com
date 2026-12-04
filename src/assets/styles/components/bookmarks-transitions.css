@@ -1,5 +1,5 @@
 /**
- * Imported by BookmarkListing only: just the bookmark pages opt in, so navigating to or from any other page has no
+ * Imported by the bookmark pages only, so only they opt in: navigating to or from any other page has no
  * transition. Each card has its own view-transition-name, so cards slide to their new place when the filter changes,
  * and cards that are only on one side fade.
  */
