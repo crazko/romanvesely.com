@@ -1,5 +1,8 @@
 ---
 import { Icon } from 'astro-icon/components';
+import latoFont from '@fontsource/lato/files/lato-latin-400-normal.woff2?url';
+// latin-ext-400.css declares a face without unicode-range, so this file renders all Merriweather text.
+import merriweatherFont from '@fontsource/merriweather/files/merriweather-latin-ext-400-normal.woff2?url';
 
 import '@fontsource/lato';
 import '@fontsource/lato/700.css';
@@ -46,6 +49,10 @@ const meta = {
 
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
+
+    {/* Fonts are ready for the first paint, so text doesn't swap (and flicker) after navigation. */}
+    <link rel="preload" href={latoFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={merriweatherFont} as="font" type="font/woff2" crossorigin />
 
     <slot name="meta" />
 

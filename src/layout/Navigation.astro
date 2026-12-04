@@ -10,14 +10,21 @@ const links = {
 
 const { pathname } = Astro.url;
 const path = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
+
+const current = (link: string) => {
+  // The link to this page is the current page,
+  if (link === path) return 'page';
+  // A link to a parent section (e.g. /bookmarks on /bookmarks/tag/css)
+  if (link !== '/' && path.startsWith(`${link}/`)) return 'true';
+};
 ---
 
 <nav>
-  <ul class="navigation">
+  <ul class='navigation'>
     {
       Object.entries(links).map(([title, link]) => (
         <li>
-          <a href={link} aria-current={link === path ? 'page' : undefined}>
+          <a href={link} aria-current={current(link)}>
             {title}
           </a>
         </li>

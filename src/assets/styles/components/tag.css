@@ -1,0 +1,10 @@
+/**
+ * Hashtag link, like the tags under the photos in the gallery.
+ */
+.tag {
+  overflow-wrap: anywhere;
+
+  &::before {
+    content: '#' / '';
+  }
+}

@@ -1,0 +1,53 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import Layout from '../../layout/Layout.astro';
+import Container from '../../components/Container.astro';
+import Perex from '../../components/Perex.astro';
+import '../../assets/styles/components/bookmarks-transitions.css';
+import Bookmarks from '../_components/Bookmarks.astro';
+import BookmarkFilters from '../_components/BookmarkFilters.astro';
+import { getBookmarks, getTags, type Bookmark } from '../../utils/bookmarks';
+
+/**
+ * One page per filter: /bookmarks, /bookmarks/unread, /bookmarks/read, /bookmarks/favorite, /bookmarks/untagged and
+ * /bookmarks/tag/<tag>.
+ */
+export const getStaticPaths = (async () => {
+  const bookmarks = await getBookmarks();
+  const tags = getTags(bookmarks);
+  const page = (filter: string | undefined, matches: (bookmark: Bookmark) => boolean) => ({
+    params: { filter },
+    props: { bookmarks: bookmarks.filter(matches), tags },
+  });
+
+  return [
+    page(undefined, () => true),
+    page('unread', (bookmark) => !bookmark.read),
+    page('read', (bookmark) => bookmark.read),
+    page('favorite', (bookmark) => bookmark.favorite),
+    page('untagged', (bookmark) => bookmark.tags.length === 0),
+    ...tags.map((tag) => page(`tag/${tag.slug}`, (bookmark) => bookmark.tags.some(({ slug }) => slug === tag.slug))),
+  ];
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { bookmarks, tags } = Astro.props;
+---
+
+<Layout title="Bookmarks">
+  <Fragment slot="meta">
+    {/* Hold the first render until the cards are parsed, so the view transition can find them. */}
+    <link rel="expect" href="#main" blocking="render" />
+  </Fragment>
+
+  <Container>
+    <h1>Bookmarks</h1>
+
+    <Perex className="bookmark-perex">Articles, videos and other interesting things from around the internet I would like to get back to.</Perex>
+
+    <BookmarkFilters tags={tags} />
+
+    {bookmarks.length > 0 ? <Bookmarks bookmarks={bookmarks} /> : <p>No bookmarks here.</p>}
+  </Container>
+</Layout>
