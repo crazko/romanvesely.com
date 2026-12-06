@@ -33,12 +33,18 @@ export const getStaticPaths = (async () => {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { bookmarks, tags } = Astro.props;
+
+/** Fetch a filter page as soon as the pointer rests on its link, so the click doesn't wait for the network. */
+const speculationRules = {
+  prefetch: [{ where: { or: [{ href_matches: '/bookmarks' }, { href_matches: '/bookmarks/*' }] }, eagerness: 'eager' }],
+};
 ---
 
 <Layout title="Bookmarks">
   <Fragment slot="meta">
     {/* Hold the first render until the cards are parsed, so the view transition can find them. */}
     <link rel="expect" href="#main" blocking="render" />
+    <script is:inline type="speculationrules" set:html={JSON.stringify(speculationRules)} />
   </Fragment>
 
   <Container>
