@@ -90,9 +90,17 @@ const postFile = async (params) => {
 };
 
 // helper function to handle API responses
-const handleResponse = (response) => {
+const handleResponse = (response, event) => {
   console.log(response);
   if (response.ok) {
+    // Sent from the /save/ form in a browser: go back to it instead of showing a bare text page
+    if ((event.headers.accept ?? '').includes('text/html')) {
+      return {
+        statusCode: 303,
+        headers: { Location: '/save/?saved=1' },
+      };
+    }
+
     return {
       statusCode: 200,
       body: 'Bookmark added',
@@ -126,7 +134,7 @@ exports.handler = async (event) => {
 
     const response = await postFile(params);
 
-    return handleResponse(response);
+    return handleResponse(response, event);
   } catch (err) {
     console.log(err);
     return {
