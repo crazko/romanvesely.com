@@ -52,6 +52,17 @@ const availableTags = [...new Set(bookmarks.flatMap(({ data }) => data.tags))].s
   </Container>
 </Layout>
 
+<style is:global>
+  /* Installed as a PWA (see save.webmanifest), the page is a standalone tool: drop the site chrome */
+  @media (display-mode: standalone) {
+    body > .skip-link,
+    body > header > nav,
+    body > footer {
+      display: none;
+    }
+  }
+</style>
+
 <script is:inline>
   const queryParams = new URLSearchParams(window.location.search);
   const text = (queryParams.get('text') ?? '').trim();
