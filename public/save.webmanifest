@@ -1,0 +1,23 @@
+{
+  "name": "Save to romanvesely.com",
+  "short_name": "Bookmark",
+  "description": "Save a link to bookmarks on romanvesely.com",
+  "start_url": "/save/",
+  "scope": "/save/",
+  "display": "standalone",
+  "background_color": "#002b36",
+  "theme_color": "#fdf6e3",
+  "icons": [
+    { "src": "/icons/save-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/save-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "share_target": {
+    "action": "/save/",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}

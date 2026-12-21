@@ -11,9 +11,13 @@ const availableTags = [...new Set(bookmarks.flatMap(({ data }) => data.tags))].s
 
 <Layout title={title}>
   <meta name='robots' content='noindex' slot='meta' />
+  <link rel='manifest' href='/save.webmanifest' slot='meta' />
+  <meta name='theme-color' content='#fdf6e3' media='(prefers-color-scheme: light)' slot='meta' />
+  <meta name='theme-color' content='#002b36' media='(prefers-color-scheme: dark)' slot='meta' />
 
   <Container>
     <h1>{title}</h1>
+    <p class='bookmarks-form__saved' hidden>Bookmark saved.</p>
     <p>
       Check all <a href='/bookmarks'>bookmarks</a>.
     </p>
@@ -50,7 +54,17 @@ const availableTags = [...new Set(bookmarks.flatMap(({ data }) => data.tags))].s
 
 <script is:inline>
   const queryParams = new URLSearchParams(window.location.search);
+  const text = (queryParams.get('text') ?? '').trim();
+  const urlInText = text.match(/https?:\/\/\S+/)?.[0] ?? '';
 
-  document.querySelector('[name="title"]').value = queryParams.get('title') ?? '';
-  document.querySelector('[name="url"]').value = queryParams.get('url') ?? '';
+  // Android share sheets often put the link into `text` and leave `url` empty
+  const url = queryParams.get('url') || urlInText;
+  const title = queryParams.get('title') || text.replace(urlInText, '').trim();
+
+  document.querySelector('[name="title"]').value = title;
+  document.querySelector('[name="url"]').value = url;
+
+  if (queryParams.has('saved')) {
+    document.querySelector('.bookmarks-form__saved').hidden = false;
+  }
 </script>
